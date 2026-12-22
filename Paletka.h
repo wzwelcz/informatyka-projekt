@@ -2,9 +2,18 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 class Paletka {
-public:
+private:
 	float x, y, szerokosc, vx, wysokosc;
 	sf::RectangleShape shape;
+public:
+	float getX() const { return x; }
+	float getY() const { return y; }
+	float getSzerokosc() const { return szerokosc; }
+	float getWysokosc() const { return wysokosc; }
+	void ustawX(float _x) {
+		x = _x;
+		shape.setPosition({ x, y });
+	}
 	void przesunLewo() {
 		x = x - vx;
 		shape.setPosition({ x, y });

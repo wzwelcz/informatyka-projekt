@@ -2,13 +2,30 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 class Pilka {
-public:
+private:
 	float x, y;
 	float vx, vy;
 	float radius;
 	sf::CircleShape shape;
+public:
 	void wypisz() {
 		std::cout << "\nx=" << x << ", y=" << y << ", vx= " << vx << ", vy= " << vy << ", radius=" << radius;
+	}
+	float getX() const { return x; }
+	float getY() const { return y; }
+	float getVx() const { return vx; }
+	float getVy() const { return vy; }
+	float getRadius() const { return radius; }
+	void ustaw(float _x, float _y, float _vx, float _vy) {
+		x = _x;
+		y = _y;
+		vx = _vx;
+		vy = _vy;
+		shape.setPosition({ x,y });
+	}
+	bool czyDotyka(float bx, float by, float bw, float bh) const {
+		return x + radius > bx && x - radius < bx + bw &&
+			y + radius > by && y - radius < by + bh;
 	}
 	void przesun() {
 		x = x + vx;

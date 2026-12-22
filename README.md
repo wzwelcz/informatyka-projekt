@@ -43,13 +43,24 @@ g++ -std=c++17 main.cpp -o main.exe -lsfml-graphics -lsfml-window -lsfml-system
 .\main.exe
 ```
 
+## Testy
+
+Testy sprawdzają klasy `Pilka`, `Paletka`, `Stone` i `Zapis` bez włączania gry:
+
+```
+g++ -std=c++17 testy.cpp -o testy.exe -lsfml-graphics -lsfml-window -lsfml-system
+.\testy.exe
+```
+
 ## Pliki
 
-- `main.cpp` - główna pętla gry i kolizje
+- `main.cpp` - uruchamia grę
+- `Gra.h` - główna pętla gry, sterowanie i kolizje
 - `Pilka.h` - piłka
 - `Paletka.h` - paletka
 - `Stone.h` - bloki
 - `Menu.h` - menu i ekran z wynikami
 - `Zapis.h` - zapis i odczyt z plików
+- `testy.cpp` - testy klas
 
 Gra sama tworzy pliki `zapis.txt` (zapisana gra) i `wyniki.txt` (wyniki).

@@ -2,14 +2,21 @@
 #include <SFML/Graphics.hpp>
 #include <array>
 #include <iostream>
-#include <vector>
 
 class Stone : public sf::RectangleShape
 {
-public:
+private:
 	int m_punktyZycia;
 	bool m_jestZniszczony;
 	static const std::array<sf::Color, 4> m_colorLUT;
+	void aktualizujKolor() {
+		if (m_punktyZycia >= 0 && m_punktyZycia <= 3) {
+			this->setFillColor(m_colorLUT[m_punktyZycia]);
+		}
+	}
+public:
+	int getZycie() const { return m_punktyZycia; }
+	bool czyZniszczony() const { return m_jestZniszczony; }
 	void trafienie() {
 		if (m_jestZniszczony == true) {
 			return;
@@ -25,11 +32,6 @@ public:
 		m_punktyZycia = zycie;
 		m_jestZniszczony = (zycie <= 0);
 		aktualizujKolor();
-	}
-	void aktualizujKolor() {
-		if (m_punktyZycia >= 0 && m_punktyZycia <= 3) {
-			this->setFillColor(m_colorLUT[m_punktyZycia]);
-		}
 	}
 	void draw(sf::RenderTarget& target) const {
 		if (m_jestZniszczony == false) {
@@ -54,21 +56,3 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
 	sf::Color(255, 120, 40),
 	sf::Color(220, 40, 40)
 };
-
-
-std::vector<Stone> stworzBloki() {
-	const int ILOSC_KOLUMN = 6;
-	const int ILOSC_WIERSZY = 7;
-	const float ROZMIAR_BLOKU_Y = 25.f;
-	const float ROZMIAR_BLOKU_X = (640.f - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
-	std::vector<Stone> bloki;
-	for (int i = 0; i < ILOSC_KOLUMN; i++) {
-		for (int j = 0; j < ILOSC_WIERSZY; j++) {
-			float posX = i * (ROZMIAR_BLOKU_X + 2.f);
-			float posY = 50.f + j * (ROZMIAR_BLOKU_Y + 2.f);
-			int L = (j < 1) ? 3 : (j < 3) ? 2 : 1;
-			bloki.emplace_back(Stone({ posX, posY }, { ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y }, L));
-		}
-	}
-	return bloki;
-}

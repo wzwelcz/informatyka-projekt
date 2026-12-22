@@ -1,60 +1,25 @@
 #pragma once
-#include <Windows.h>
 #include <string>
 #include <vector>
 #include <SFML/Graphics.hpp>
-#include "Zapis.h"
 
-bool pauza = true;
-
-void napis(sf::RenderWindow& window, sf::Font& font, std::string tekst, int rozmiar, float x, float y) {
-    sf::Text text(font, tekst, rozmiar);
-    text.setPosition({ x, y });
-    window.draw(text);
-}
-
-void nowaGra(Pilka& pilka, Paletka& paletka, std::vector<Stone>& bloki, int& punkty) {
-    pilka.reset();
-    paletka.x = 320;
-    bloki = stworzBloki();
-    punkty = 0;
-}
-
-void pokazWyniki(sf::RenderWindow& window, sf::Font& font) {
-    std::vector<int> wyniki = wczytajWyniki();
-    bool koniec = false;
-
-    while (koniec == false && window.isOpen()) {
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>())
-                window.close();
-            if (event->is<sf::Event::MouseButtonPressed>())
-                koniec = true;
-        }
-
-        window.clear(sf::Color(20, 20, 30));
-        napis(window, font, "Ostatnie 5 wynikow", 30, 180, 50);
-        for (int i = 0; i < 5 && i < wyniki.size(); i++) {
-            int wynik = wyniki[wyniki.size() - 1 - i];
-            napis(window, font, std::to_string(i + 1) + ".  " + std::to_string(wynik) + " pkt", 24, 260, 130 + i * 45);
-        }
-        napis(window, font, "Kliknij zeby wrocic", 18, 240, 420);
-        window.display();
-    }
-}
-
-void menu(sf::RenderWindow& window, sf::Font& font, Pilka& pilka, Paletka& paletka, std::vector<Stone>& bloki, int& punkty) {
-    if (GetKeyState('P') & 0x8000) {
-        pauza = true;
-    }
-
+class Menu {
+private:
     std::string nazwy[6] = { "Graj", "Nowa gra", "Zapisz gre", "Wczytaj gre", "Ostatnie 5 wynikow", "Wyjscie" };
-    std::string komunikat = "";
+    sf::RectangleShape przycisk;
+public:
+    Menu() {
+        przycisk.setSize({ 240, 45 });
+        przycisk.setFillColor(sf::Color(80, 160, 255));
+    }
 
-    sf::RectangleShape przycisk({ 240, 45 });
-    przycisk.setFillColor(sf::Color(80, 160, 255));
+    void napis(sf::RenderWindow& window, sf::Font& font, std::string tekst, int rozmiar, float x, float y) {
+        sf::Text text(font, tekst, rozmiar);
+        text.setPosition({ x, y });
+        window.draw(text);
+    }
 
-    while (pauza == true && window.isOpen()) {
+    int pokaz(sf::RenderWindow& window, sf::Font& font, std::string komunikat) {
         bool klik = false;
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>())
@@ -78,31 +43,28 @@ void menu(sf::RenderWindow& window, sf::Font& font, Pilka& pilka, Paletka& palet
         }
         napis(window, font, komunikat, 18, 215, 430);
         window.display();
+        return wybor;
+    }
 
-        if (wybor == 0) {
-            pauza = false;
-        }
-        if (wybor == 1) {
-            nowaGra(pilka, paletka, bloki, punkty);
-            pauza = false;
-        }
-        if (wybor == 2) {
-            zapiszGre(pilka, paletka, bloki, punkty);
-            komunikat = "Gra zapisana";
-        }
-        if (wybor == 3) {
-            if (wczytajGre(pilka, paletka, bloki, punkty) == true) {
-                pauza = false;
+    void pokazWyniki(sf::RenderWindow& window, sf::Font& font, std::vector<int> wyniki) {
+        bool koniec = false;
+
+        while (koniec == false && window.isOpen()) {
+            while (const std::optional event = window.pollEvent()) {
+                if (event->is<sf::Event::Closed>())
+                    window.close();
+                if (event->is<sf::Event::MouseButtonPressed>())
+                    koniec = true;
             }
-            else {
-                komunikat = "Brak zapisanej gry";
+
+            window.clear(sf::Color(20, 20, 30));
+            napis(window, font, "Ostatnie 5 wynikow", 30, 180, 50);
+            for (int i = 0; i < 5 && i < wyniki.size(); i++) {
+                int wynik = wyniki[wyniki.size() - 1 - i];
+                napis(window, font, std::to_string(i + 1) + ".  " + std::to_string(wynik) + " pkt", 24, 260, 130 + i * 45);
             }
-        }
-        if (wybor == 4) {
-            pokazWyniki(window, font);
-        }
-        if (wybor == 5) {
-            window.close();
+            napis(window, font, "Kliknij zeby wrocic", 18, 240, 420);
+            window.display();
         }
     }
-}
+};
