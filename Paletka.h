@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <SFML/Graphics.hpp>
+#include "Stale.h"
 class Paletka {
 private:
 	float x, y, szerokosc, vx, wysokosc;
@@ -23,8 +24,8 @@ public:
 		shape.setPosition({ x, y });
 	}
 	void ograniczRuch() {
-		if (x + szerokosc / 2 > 640) {
-			x = 640 - szerokosc / 2;
+		if (x + szerokosc / 2 > SZEROKOSC_OKNA) {
+			x = SZEROKOSC_OKNA - szerokosc / 2;
 		}
 		if (x - szerokosc / 2 < 0) {
 			x = szerokosc / 2;

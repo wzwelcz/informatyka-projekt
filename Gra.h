@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include "Stale.h"
 #include "Pilka.h"
 #include "Paletka.h"
 #include "Stone.h"
@@ -23,15 +24,11 @@ private:
 	bool pauza;
 
 	void stworzBloki() {
-		const int ILOSC_KOLUMN = 6;
-		const int ILOSC_WIERSZY = 7;
-		const float ROZMIAR_BLOKU_Y = 25.f;
-		const float ROZMIAR_BLOKU_X = (640.f - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
 		bloki.clear();
 		for (int i = 0; i < ILOSC_KOLUMN; i++) {
 			for (int j = 0; j < ILOSC_WIERSZY; j++) {
-				float posX = i * (ROZMIAR_BLOKU_X + 2.f);
-				float posY = 50.f + j * (ROZMIAR_BLOKU_Y + 2.f);
+				float posX = i * (ROZMIAR_BLOKU_X + ODSTEP_BLOKOW);
+				float posY = BLOKI_START_Y + j * (ROZMIAR_BLOKU_Y + ODSTEP_BLOKOW);
 				int L = (j < 1) ? 3 : (j < 3) ? 2 : 1;
 				bloki.emplace_back(Stone({ posX, posY }, { ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y }, L));
 			}
@@ -40,7 +37,7 @@ private:
 
 	void nowaGra() {
 		pilka.reset();
-		paletka.ustawX(320);
+		paletka.ustawX(PALETKA_X);
 		stworzBloki();
 		punkty = 0;
 	}
@@ -138,7 +135,7 @@ private:
 	}
 
 	void sprawdzKoniec() {
-		if (pilka.getY() - pilka.getRadius() > 480) {
+		if (pilka.getY() - pilka.getRadius() > WYSOKOSC_OKNA) {
 			koniecGry("Przegrana!");
 		}
 
@@ -165,11 +162,11 @@ private:
 	}
 
 public:
-	Gra() : window(sf::VideoMode({ 640, 480 }), "Arkanoid test"),
-		pilka(320, 300, 3, -3, 8),
-		paletka(320, 440, 100, 6, 15),
+	Gra() : window(sf::VideoMode({ SZEROKOSC_OKNA, WYSOKOSC_OKNA }), "Arkanoid test"),
+		pilka(PILKA_X, PILKA_Y, PILKA_VX, PILKA_VY, PILKA_PROMIEN),
+		paletka(PALETKA_X, PALETKA_Y, PALETKA_SZEROKOSC, PALETKA_VX, PALETKA_WYSOKOSC),
 		zapis("zapis.txt", "wyniki.txt") {
-		window.setFramerateLimit(60);
+		window.setFramerateLimit(FPS);
 		pauza = true;
 		nowaGra();
 	}

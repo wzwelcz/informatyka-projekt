@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <SFML/Graphics.hpp>
+#include "Stale.h"
 class Pilka {
 private:
 	float x, y;
@@ -42,8 +43,8 @@ public:
 		target.draw(shape);
 	}
 	void kolizjaSciana() {
-		if (x + radius > 640) {
-			x = 640 - radius;
+		if (x + radius > SZEROKOSC_OKNA) {
+			x = SZEROKOSC_OKNA - radius;
 			odbijX();
 		}
 		if (x - radius < 0) {
@@ -57,10 +58,10 @@ public:
 		shape.setPosition({ x,y });
 	}
 	void reset() {
-		x = 320;
-		y = 300;
-		vx = 3;
-		vy = -3;
+		x = PILKA_X;
+		y = PILKA_Y;
+		vx = PILKA_VX;
+		vy = PILKA_VY;
 		shape.setPosition({ x,y });
 	}
 

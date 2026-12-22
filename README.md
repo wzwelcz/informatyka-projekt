@@ -56,6 +56,7 @@ g++ -std=c++17 testy.cpp -o testy.exe -lsfml-graphics -lsfml-window -lsfml-syste
 
 - `main.cpp` - uruchamia grę
 - `Gra.h` - główna pętla gry, sterowanie i kolizje
+- `Stale.h` - stałe: rozmiary, prędkości i pozycje startowe
 - `Pilka.h` - piłka
 - `Paletka.h` - paletka
 - `Stone.h` - bloki

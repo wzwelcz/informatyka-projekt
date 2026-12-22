@@ -2,10 +2,11 @@
 #include <string>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include "Stale.h"
 
 class Menu {
 private:
-    std::string nazwy[6] = { "Graj", "Nowa gra", "Zapisz gre", "Wczytaj gre", "Ostatnie 5 wynikow", "Wyjscie" };
+    std::string nazwy[6] = { "Graj", "Nowa gra", "Zapisz gre", "Wczytaj gre", "Ostatnie " + std::to_string(ILOSC_WYNIKOW) + " wynikow", "Wyjscie" };
     sf::RectangleShape przycisk;
 public:
     Menu() {
@@ -58,8 +59,8 @@ public:
             }
 
             window.clear(sf::Color(20, 20, 30));
-            napis(window, font, "Ostatnie 5 wynikow", 30, 180, 50);
-            for (int i = 0; i < 5 && i < wyniki.size(); i++) {
+            napis(window, font, "Ostatnie " + std::to_string(ILOSC_WYNIKOW) + " wynikow", 30, 180, 50);
+            for (int i = 0; i < ILOSC_WYNIKOW && i < wyniki.size(); i++) {
                 int wynik = wyniki[wyniki.size() - 1 - i];
                 napis(window, font, std::to_string(i + 1) + ".  " + std::to_string(wynik) + " pkt", 24, 260, 130 + i * 45);
             }
