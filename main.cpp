@@ -13,22 +13,16 @@ int main()
 	const float WIDTH = 640.f;
 	const float HEIGHT = 480.f;
 	sf::RenderWindow window(sf::VideoMode({ (unsigned)WIDTH, (unsigned)HEIGHT }), "Arkanoid test"); window.setFramerateLimit(60);
-	const int ILOSC_KOLUMN = 6;
-	const int ILOSC_WIERSZY = 7;
-	const float ROZMIAR_BLOKU_Y = 25.f;
-	const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
-	std::vector<Stone> bloki;
-	for (int i = 0; i < ILOSC_KOLUMN; i++) {
-		for (int j = 0; j < ILOSC_WIERSZY; j++) {
-			float posX = i * (ROZMIAR_BLOKU_X + 2.f);
-			float posY = 50.f + j * (ROZMIAR_BLOKU_Y + 2.f);
-			int L = (j < 1) ? 3 : (j < 3) ? 2 : 1;
-			bloki.emplace_back(Stone({ posX, posY }, { ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y }, L));
-		}
+	sf::Font font;
+	if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) {
+		std::cout << "\nNie udalo sie wczytac czcionki";
+		return 1;
 	}
+	std::vector<Stone> bloki = stworzBloki();
+	int punkty = 0;
 	while (window.isOpen())
 	{
-        menu(window);
+		menu(window, font, pilka, paletka, bloki, punkty);
 
 		while (const std::optional event = window.pollEvent())
 		{
@@ -67,6 +61,7 @@ int main()
 			if (pilka.x + pilka.radius > bx && pilka.x - pilka.radius < bx + bw &&
 				pilka.y + pilka.radius > by && pilka.y - pilka.radius < by + bh) {
 				stone.trafienie();
+				punkty++;
 				if (pilka.x < bx || pilka.x > bx + bw) {
 					pilka.odbijX();
 				}
@@ -78,9 +73,11 @@ int main()
 		}
 
 		if (pilka.y - pilka.radius > HEIGHT) {
-			break;
+			std::cout << "\nPrzegrana!";
+			zapiszWynik(punkty);
+			nowaGra(pilka, paletka, bloki, punkty);
+			pauza = true;
 		}
-
 
 		int zostalo = 0;
 		for (const auto& stone : bloki) {
@@ -90,7 +87,9 @@ int main()
 		}
 		if (zostalo == 0) {
 			std::cout << "\nWygrana!";
-			window.close();
+			zapiszWynik(punkty);
+			nowaGra(pilka, paletka, bloki, punkty);
+			pauza = true;
 		}
 
 		window.clear(sf::Color(20, 20, 30));
@@ -99,6 +98,7 @@ int main()
 		}
 		paletka.draw(window);
 		pilka.draw(window);
+		napis(window, font, "Punkty: " + std::to_string(punkty), 20, 10, 10);
 		window.display();
 	}
 
